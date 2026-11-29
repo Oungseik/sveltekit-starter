@@ -6,15 +6,15 @@ allowBuilds:
   "@tailwindcss/oxide": true
   esbuild: true
 minimumReleaseAgeExclude:
-  - "@better-auth/core@1.7.18"
-  - "@better-auth/drizzle-adapter@1.7.18"
-  - "@better-auth/kysely-adapter@1.7.18"
-  - "@better-auth/memory-adapter@1.7.18"
-  - "@better-auth/mongo-adapter@1.7.18"
-  - "@better-auth/prisma-adapter@1.7.18"
-  - "@better-auth/telemetry@1.7.18"
+  - "@better-auth/core@1.7.29"
+  - "@better-auth/drizzle-adapter@1.7.29"
+  - "@better-auth/kysely-adapter@1.7.29"
+  - "@better-auth/memory-adapter@1.7.29"
+  - "@better-auth/mongo-adapter@1.7.29"
+  - "@better-auth/prisma-adapter@1.7.29"
+  - "@better-auth/telemetry@1.7.29"
   - "@inlang/paraglide-js@3.2.0"
-  - "@lucide/svelte@1.70.0"
+  - "@lucide/svelte@1.84.0"
   - "@oxfmt/binding-android-arm-eabi@0.77.0"
   - "@oxfmt/binding-android-arm64@0.77.0"
   - "@oxfmt/binding-darwin-arm64@0.77.0"
@@ -53,10 +53,10 @@ minimumReleaseAgeExclude:
   - "@oxlint/binding-win32-arm64-msvc@1.92.0"
   - "@oxlint/binding-win32-ia32-msvc@1.92.0"
   - "@oxlint/binding-win32-x64-msvc@1.92.0"
-  - better-auth@1.7.18
+  - better-auth@1.7.29
   - oxfmt@0.77.0
   - oxlint@1.92.0
-  - rate-limiter-flexible@11.3.0
+  - rate-limiter-flexible@11.6.2
   - rolldown-plugin-dts@0.30.0
   - svelte-toolbelt@0.13.0
   - tsdown@0.23.7

@@ -10,9 +10,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [
     tailwindcss(),
+    mdsvex(),
     sveltekit({
       extensions: [".svelte", ".svx"],
-      preprocess: [vitePreprocess(), mdsvex()],
+      preprocess: vitePreprocess(),
       adapter: adapter(),
       env: { dir: "../../" },
     }),
