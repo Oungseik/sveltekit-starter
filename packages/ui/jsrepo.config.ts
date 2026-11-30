@@ -6,6 +6,7 @@ export default defineConfig({
   // configure were stuff goes here
   paths: {
     ui: "src/lib/components/ui",
+    component: "src/lib/components",
     block: "src/lib/blocks",
     hook: "src/lib/hooks",
     action: "src/lib/actions",
