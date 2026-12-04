@@ -25,9 +25,14 @@ Before diving into the code, paste the project structure or this README into you
 # Install dependencies
 pnpm install
 
+# Set DATABASE_URL in the root .env to your development database, then sync the schema
+npm run db:push
+
 # Start dev server
 pnpm dev
 ```
+
+Use an external migration tool to manage versioned database migrations.
 
 **Other commands**: `pnpm build`, `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm format`, `pnpm check-types`, `pnpm preview`
 

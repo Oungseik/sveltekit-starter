@@ -1,4 +1,4 @@
-import { boolean, index, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const user = pgTable(
   "user",
@@ -14,9 +14,8 @@ export const user = pgTable(
     updatedAt: timestamp("updated_at")
       .$defaultFn(() => new Date())
       .notNull(),
-    twoFactorEnabled: boolean("two_factor_enabled"),
   },
-  (t) => [uniqueIndex("email_idx").on(t.email)],
+  (t) => [index("email_idx").on(t.email)],
 );
 
 export type UserSelect = typeof user.$inferSelect;
@@ -74,15 +73,9 @@ export const verification = pgTable(
   (t) => [index("verification_identifier_idx").on(t.identifier)],
 );
 
-export const twoFactor = pgTable(
-  "two_factor",
-  {
-    id: text("id").primaryKey(),
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
-    secret: text("secret"),
-    backupCodes: text("backup_codes"),
-  },
-  (t) => [index("two_factor_secret_idx").on(t.secret)],
-);
+export const schema = {
+  user,
+  session,
+  account,
+  verification,
+};

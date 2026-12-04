@@ -8,6 +8,7 @@ export const connectDb = (dbURL: string) => {
   return drizzle({ client, relations });
 };
 
+export type Database = ReturnType<typeof connectDb>;
+
 export * from "drizzle-orm";
 export { alias, type PgSelect } from "drizzle-orm/pg-core";
-export * from "./schema/auth";

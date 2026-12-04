@@ -12,7 +12,7 @@ Tooling: [AGENTS.md](AGENTS.md). Paths are repository-relative. Pin all `@orpc/*
 - Shared domain enums/types: `@repo/config`; TypeScript enums/unions, no database enums.
 - Preserve Better Auth adapter IDs, columns, nullability, indexes. Enforce foreign keys, uniqueness, delete behavior in SQL; mirror in `defineRelations`. `optional: false` only for guaranteed relations.
 - Index query patterns; retain auth indexes. Choose ID/timestamp conventions per new domain.
-- Schema changes: `db:generate`/`db:migrate`, new migrations; never rewrite applied migrations. Live DB commands require task need and valid root `.env`; reset data only on explicit request.
+- Run `npm run db:push` from the repository root to sync the development database with the schema. Manage versioned migrations with an external tool. Live database commands require a task need and a valid root `.env`. Reset data only on explicit request.
 
 ## Queries
 
