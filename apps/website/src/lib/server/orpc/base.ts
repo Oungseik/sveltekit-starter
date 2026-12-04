@@ -1,41 +1,37 @@
-import { ORPCError, os as base } from "@orpc/server";
+import { os as base } from "@orpc/server";
+import { type } from "arktype";
 
-type Context = {
-  session?: {
-    session: {
-      id: string;
-      userId: string;
-      expiresAt: Date;
-      createdAt: Date;
-      updatedAt: Date;
-      token: string;
-      ipAddress?: string | null | undefined | undefined;
-      userAgent?: string | null | undefined | undefined;
-    };
-    user: {
-      id: string;
-      email: string;
-      emailVerified: boolean;
-      name: string;
-      createdAt: Date;
-      updatedAt: Date;
-      image?: string | null | undefined | undefined;
-    };
-  } | null;
+import type { AuthSession } from "#lib/server/auth";
+
+export type ORPCContext = {
+  session: AuthSession | null;
 };
 
-export const os = base.$context<Context>().errors({
+const inputValidationErrorData = type({
+  formErrors: "string[]",
+  fieldErrors: "Record<string, string[]>",
+});
+
+export const os = base.$context<ORPCContext>().errors({
   FORBIDDEN: {},
   NOT_FOUND: {},
   INTERNAL_SERVER_ERROR: {},
-  INPUT_VALIDATION_FAILED: {},
+  INPUT_VALIDATION_FAILED: {
+    data: inputValidationErrorData,
+  },
 });
 
-export const authMiddleware = os.middleware(async ({ context, next }) => {
-  const session = context.session;
-  if (!session) {
-    throw new ORPCError("UNAUTHORIZED");
-  }
+export const authMiddleware = os
+  .errors({
+    UNAUTHORIZED: {},
+  })
+  .middleware(async ({ context, next, errors }) => {
+    const session = context.session;
+    if (!session) {
+      throw errors.UNAUTHORIZED();
+    }
 
-  return next({ context: { session } });
-});
+    return next({ context: { session } });
+  });
+
+export const authedOs = os.use(authMiddleware);
