@@ -1,6 +1,10 @@
 # Engineering rules
 
-For database/oRPC changes. Tooling: [AGENTS.md](AGENTS.md). Paths are repository-relative. Pin all `@orpc/*` dependencies to the same exact v2 beta; use installed [oRPC v2 APIs](https://orpc.dev/docs).
+Tooling: [AGENTS.md](AGENTS.md). Paths are repository-relative. Pin all `@orpc/*` dependencies to the same exact v2 beta; use installed [oRPC v2 APIs](https://orpc.dev/docs).
+
+## Filenames
+
+- Separate words in filenames with hyphens (`-`), as in `auth-client.ts`.
 
 ## Schema
 
