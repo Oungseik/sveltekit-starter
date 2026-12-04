@@ -15,19 +15,11 @@
   "bracketSpacing": true,
   "ignorePatterns": [
     "**/.svelte-kit",
-    "**/.next",
     "**/dist",
     "**/build",
     "**/.turbo",
-    "**/dev-dist",
-    "**/.zed",
-    "**/.vscode",
-    "**/routeTree.gen.ts",
-    "**/src-tauri",
-    "**/.nuxt",
-    "bts.jsonc",
-    "**/.expo",
     "**/.wrangler",
+    "**/.vscode",
     "flake.lock",
     "apps/website/src/lib/paraglide"
   ]

@@ -11,10 +11,6 @@
       "@/*": ["./src/*"]
     },
     "outDir": "./dist",
-    "types": ["bun"],
     "composite": true
-  },
-  "tsc-alias": {
-    "resolveFullPaths": true
   }
 }

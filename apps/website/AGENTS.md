@@ -6,7 +6,7 @@
 - oRPC router: `src/lib/server/orpc/router.ts`; endpoint: `src/routes/rpc/[...rest]/+server.ts`. Keep validation/error handling in the endpoint or shared base.
 - Better Auth: `src/lib/auth.ts`; locals/session types: `src/app.d.ts`.
 - Paraglide output in `src/lib/paraglide/` is generated; edit `project.inlang/` and `i18n/` instead.
-- App styles/theme: `src/app.css`; reusable component styling: `packages/ui`.
+- App styles/theme overrides: `src/app.css` (imports `@repo/ui/css`); reusable component styling: `packages/ui`.
 - `vite.config.ts` loads env from the repository root; root owns `.env.example`.
 - `src/env.ts` declares variables for `$app/env/private` and `$app/env/public`; only explicitly public values reach the browser.
 

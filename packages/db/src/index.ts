@@ -1,10 +1,10 @@
-import { SQL } from "bun";
-import { drizzle } from "drizzle-orm/bun-sql";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
 
 import { relations } from "./schema/relations";
 
 export const connectDb = (dbURL: string) => {
-  const client = new SQL(dbURL);
+  const client = new Pool({ connectionString: dbURL });
   return drizzle({ client, relations });
 };
 

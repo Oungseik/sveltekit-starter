@@ -1,7 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
-  "daemon": false,
   "globalDependencies": [".env*", ".oxlintrc.json", "pnpm-workspace.yaml"],
   "tasks": {
     "build": {

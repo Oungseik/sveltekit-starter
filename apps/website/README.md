@@ -1,46 +1,16 @@
-# doh-htar-nay
+# Website (`apps/website`)
 
-Doh Htar Nay - UI repo
+Primary SvelteKit 3 application for this monorepo.
 
-Generate with `sv`
+## Development
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+Run commands from the repository root (preferred) or scoped to this workspace:
 
 ```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
+pnpm --filter website dev
+pnpm --filter website check
+pnpm --filter website test
+pnpm --filter website build
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Contributing Guides
-
-Guideline for documentation can be found [here](/docs/README.md)
+See the root [README.md](../../README.md) and [AGENTS.md](AGENTS.md) for environment variables, oRPC, Better Auth, and i18n conventions.

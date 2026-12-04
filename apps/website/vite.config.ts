@@ -3,7 +3,6 @@ import adapter from "@sveltejs/adapter-auto";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
-import { mdsvex } from "mdsvex";
 import devtoolsJson from "vite-plugin-devtools-json";
 import { defineConfig } from "vitest/config";
 
@@ -13,9 +12,7 @@ export default defineConfig({
   },
   plugins: [
     tailwindcss(),
-    mdsvex(),
     sveltekit({
-      extensions: [".svelte", ".svx"],
       preprocess: vitePreprocess(),
       adapter: adapter(),
       env: { dir: "../../" },

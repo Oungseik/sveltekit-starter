@@ -14,10 +14,3 @@ export function createDehydratedScript(dehydratedState: DehydratedState) {
   );
   return `<script>window.dehydrated = ${escaped}</script>`;
 }
-
-export function getSeparator(locale: Intl.LocalesArgument, separatorType: "decimal" | "group") {
-  const numberWithGroupAndDecimal = 10000.1;
-  const parts = new Intl.NumberFormat(locale).formatToParts(numberWithGroupAndDecimal);
-  const separatorPart = parts.find((part) => part.type === separatorType);
-  return separatorPart ? separatorPart.value : "N/A";
-}
