@@ -25,8 +25,6 @@
     "prepare": "svelte-kit sync || echo ''",
     "shadcn": "pnpm dlx shadcn-svelte@latest add",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --tsgo-experimental-api",
-    "check-types": "pnpm run check",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch --tsgo-experimental-api",
     "lint": "oxlint ."
   },
   "dependencies": {

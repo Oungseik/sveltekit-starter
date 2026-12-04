@@ -8,4 +8,4 @@
 - Build JavaScript only (`tsdown --no-dts`): exported source TypeScript supplies types for workspace consumers.
 - Run live database commands only when required and a valid root `.env` is available.
 
-Checks: `pnpm --filter @repo/db check` (also `check-types`, `build`).
+Run `pnpm --filter @repo/db check` to typecheck and `pnpm --filter @repo/db build` to build.

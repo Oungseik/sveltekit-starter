@@ -32,18 +32,20 @@ Use an external migration tool to manage versioned database migrations.
 
 ### Common Commands
 
-| Command            | Purpose                                               |
-| ------------------ | ----------------------------------------------------- |
-| `pnpm dev`         | Start development servers                             |
-| `pnpm build`       | Build all workspaces                                  |
-| `pnpm preview`     | Preview the built website                             |
-| `pnpm check`       | Run Svelte check / package checks                     |
-| `pnpm check-types` | Typecheck all workspaces                              |
-| `pnpm lint`        | Lint with Oxlint + `@shadcn/lint`                     |
-| `pnpm format`      | Format with Oxfmt                                     |
-| `pnpm test`        | Run Vitest                                            |
-| `npm run db:push`  | Sync the development database with the Drizzle schema |
-| `pnpm db:studio`   | Launch Drizzle Studio                                 |
+| Command           | Purpose                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `pnpm dev`        | Start development servers                                     |
+| `pnpm build`      | Build all workspaces                                          |
+| `pnpm preview`    | Preview the built website                                     |
+| `pnpm verify`     | Check formatting, lint, types, and tests across the workspace |
+| `pnpm check`      | Check TypeScript and Svelte templates in all workspaces       |
+| `pnpm lint`       | Report lint issues with Oxlint                                |
+| `pnpm format`     | Check source formatting with Oxfmt                            |
+| `pnpm lint:fix`   | Apply automatic lint fixes                                    |
+| `pnpm format:fix` | Apply source formatting                                       |
+| `pnpm test`       | Run Vitest server and client suites                           |
+| `npm run db:push` | Sync the development database with the Drizzle schema         |
+| `pnpm db:studio`  | Launch Drizzle Studio                                         |
 
 ## Project Structure
 

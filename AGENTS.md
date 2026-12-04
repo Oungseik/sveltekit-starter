@@ -11,6 +11,6 @@
 - Oxlint covers JS/TS/TSX and Svelte scripts; `@shadcn/lint` applies only to Svelte scripts, not markup. Use `pnpm check` (svelte-check) for template/type correctness.
 - Keep agent guidance concise; no mandatory documentation passes or fixed templates.
 
-Checks: `pnpm check`, `pnpm check-types`, `pnpm test`, `pnpm build`. Run `pnpm lint` after changes; format with `pnpm format`.
+Run `pnpm verify` for formatting, lint, type checks, and tests. Use `pnpm lint:fix` and `pnpm format:fix` to apply fixes. Run `pnpm build` to build.
 
 Database commands require a valid root `.env`: `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:push`, `pnpm db:studio`.

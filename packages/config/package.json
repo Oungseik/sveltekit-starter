@@ -12,9 +12,8 @@
     }
   },
   "scripts": {
-    "check": "oxlint .",
-    "build": "tsdown",
-    "check-types": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "build": "tsdown"
   },
   "devDependencies": {
     "tsdown": "0.23.7",

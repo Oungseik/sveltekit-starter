@@ -23,8 +23,6 @@
     "preview": "vite preview --host",
     "prepare": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide && svelte-kit sync",
     "check": "pnpm run prepare && svelte-check --tsconfig ./tsconfig.json --tsgo-experimental-api",
-    "check-types": "pnpm run check",
-    "check:watch": "pnpm run prepare && svelte-check --tsconfig ./tsconfig.json --watch --tsgo-experimental-api",
     "lint": "oxlint .",
     "test:unit": "vitest",
     "test": "vitest run --passWithNoTests"

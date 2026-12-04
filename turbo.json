@@ -11,9 +11,6 @@
     "check": {
       "dependsOn": ["^check"]
     },
-    "check-types": {
-      "dependsOn": ["^check-types"]
-    },
     "db:push": {
       "cache": false
     },
