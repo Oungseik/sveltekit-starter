@@ -2,7 +2,7 @@
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "daemon": false,
-  "globalDependencies": [".env*"],
+  "globalDependencies": [".env*", ".oxlintrc.json", "pnpm-workspace.yaml"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -36,6 +36,7 @@
       "persistent": true
     },
     "test": {
+      "dependsOn": ["^test"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     }
   },

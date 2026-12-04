@@ -1,0 +1,8 @@
+{
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "oxc.lint.run": "onSave",
+  "[svelte]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
+}
