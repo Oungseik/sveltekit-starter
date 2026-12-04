@@ -1,7 +1,7 @@
 # Website (SvelteKit)
 
 - Owns `src/`, `static/`, `i18n/`, `project.inlang/`, and app-local configs; shared UI/database/config live in `packages/`.
-- `#lib/*` uses package subpath imports with explicit file extensions; consume shared UI through `@repo/ui`.
+- Use extensionless `#lib/*` imports for local modules and `#app-styles` for the app stylesheet. Consume shared UI through `@repo/ui`.
 - Follow SvelteKit route conventions. Keep server-only code in `src/lib/server/`; database access goes through `src/lib/server/db.ts` → `@repo/db`.
 - oRPC router: `src/lib/server/orpc/router.ts`; endpoint: `src/routes/rpc/[...rest]/+server.ts`. Keep validation/error handling in the endpoint or shared base.
 - Better Auth: `src/lib/auth.ts`; locals/session types: `src/app.d.ts`.

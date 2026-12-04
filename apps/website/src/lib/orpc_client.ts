@@ -5,7 +5,7 @@ import { BatchLinkPlugin } from "@orpc/client/plugins";
 import type { RouterClient } from "@orpc/server";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 
-import type { Router } from "#lib/server/orpc/router.ts";
+import type { Router } from "#lib/server/orpc/router";
 
 const link = new RPCLink({
   url: "/rpc",

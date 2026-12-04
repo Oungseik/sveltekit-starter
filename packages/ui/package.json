@@ -6,7 +6,15 @@
   "type": "module",
   "imports": {
     "#lib": "./src/lib/index.ts",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": {
+      "types": [
+        "./src/lib/*",
+        "./src/lib/*.js",
+        "./src/lib/*.svelte",
+        "./src/lib/*/index.js"
+      ],
+      "default": "./src/lib/*"
+    }
   },
   "exports": {
     "./*": "./src/lib/components/ui/*/index.ts",

@@ -4,4 +4,4 @@ export {
   type WithoutChild,
   type WithoutChildren,
   type WithoutChildrenOrChild,
-} from "./utils.ts";
+} from "./utils";

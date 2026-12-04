@@ -5,8 +5,17 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#app-styles": "./src/app.css",
     "#lib": "./src/lib/index.ts",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": {
+      "types": [
+        "./src/lib/*",
+        "./src/lib/*.js",
+        "./src/lib/*.svelte",
+        "./src/lib/*/index.js"
+      ],
+      "default": "./src/lib/*"
+    }
   },
   "scripts": {
     "dev": "bunx --bun vite dev",

@@ -3,9 +3,9 @@
   import { ModeWatcher } from "mode-watcher";
 
   import { browser } from "$app/env";
-  import { createDehydratedScript } from "#lib/utils/index.ts";
+  import { createDehydratedScript } from "#lib/utils";
 
-  import "../app.css";
+  import "#app-styles";
   import type { LayoutProps } from "./$types";
 
   let { children, data }: LayoutProps = $props();
