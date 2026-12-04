@@ -1,49 +1,61 @@
-# Svelte-Kit Starter
+# SvelteKit Starter
 
-A SvelteKit 3 monorepo with shared UI components and configuration.
+A SvelteKit 3 monorepo targeting Cloudflare Workers and PostgreSQL (Neon / Hyperdrive), with oRPC, TanStack Query SSR, Drizzle ORM, Paraglide i18n, and shared shadcn-svelte UI.
 
 ## Overview
 
-- **Website Application**: SvelteKit app in `apps/website`
-- **Shared UI Components**: Reusable components in `packages/ui`
-- **Shared Configuration**: Common config and enums in `packages/config`
-- **Internationalization**: Multi-language support via @inlang/paraglide-js
-- **Tooling**: Turbo, Oxc, PNPM
-
-## Explore with LLM
-
-Before diving into the code, paste the project structure or this README into your LLM of choice. It'll help you quickly understand the monorepo layout, conventions, resources and where things live so you can start building faster.
+- **Website Application** (`apps/website`): SvelteKit 3 app with oRPC, TanStack Query SSR hydration, Paraglide i18n, and Tailwind CSS v4
+- **Database Package** (`packages/db`): Drizzle ORM (`drizzle-orm/node-postgres`) client, schema, and relations
+- **Shared UI Components** (`packages/ui`): Reusable shadcn-svelte / shadcn-svelte-extras components and shared theme CSS (`@repo/ui/css`)
+- **Shared Configuration** (`packages/config`): Portable domain constants, enums, and shared types
+- **Tooling**: Turborepo, pnpm, Oxlint + `@shadcn/lint`, Oxfmt, Vitest, GitHub Actions CI
 
 ## Getting Started
 
-**Prerequisites**: Node.js v24.15+ (24 LTS), PNPM v12.23.0 (pinned in `package.json`)
+**Prerequisites**: Node.js v24.15+ (24 LTS), pnpm v12.23.0 (pinned in `package.json`), and a PostgreSQL database (e.g., [Neon](https://neon.tech/) or local Postgres).
 
 ```bash
-# Clone (click "Use this template" or clone directly)
-# Delete the .git directory if cloning directly
-
-# Install dependencies
+# 1. Install dependencies
 pnpm install
 
-# Set DATABASE_URL in the root .env to your development database, then sync the schema
+# 2. Copy the environment template and set the values in .env
+cp .env.example .env
+
+# 3. Set DATABASE_URL in the root .env to your development database, then sync the schema
 npm run db:push
 
-# Start dev server
+# 4. Start the dev server
 pnpm dev
 ```
 
 Use an external migration tool to manage versioned database migrations.
 
-**Other commands**: `pnpm build`, `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm format`, `pnpm check-types`, `pnpm preview`
+### Common Commands
+
+| Command            | Purpose                                               |
+| ------------------ | ----------------------------------------------------- |
+| `pnpm dev`         | Start development servers                             |
+| `pnpm build`       | Build all workspaces                                  |
+| `pnpm preview`     | Preview the built website                             |
+| `pnpm check`       | Run Svelte check / package checks                     |
+| `pnpm check-types` | Typecheck all workspaces                              |
+| `pnpm lint`        | Lint with Oxlint + `@shadcn/lint`                     |
+| `pnpm format`      | Format with Oxfmt                                     |
+| `pnpm test`        | Run Vitest                                            |
+| `npm run db:push`  | Sync the development database with the Drizzle schema |
+| `pnpm db:studio`   | Launch Drizzle Studio                                 |
 
 ## Project Structure
 
-```
+```text
 ├── apps/
-│   └── website/          # SvelteKit application
+│   └── website/          # SvelteKit 3 application
 ├── packages/
-│   ├── config/           # Shared configuration
-│   └── ui/               # Shared UI components
+│   ├── config/           # Shared domain constants and enums (@repo/config)
+│   ├── db/               # Drizzle ORM client, schema, and relations (@repo/db)
+│   └── ui/               # Shared Svelte UI components and theme CSS (@repo/ui)
+├── .github/workflows/
+│   └── ci.yml            # CI verification pipeline
 ├── package.json
 ├── pnpm-workspace.yaml
 └── turbo.json
@@ -51,25 +63,24 @@ Use an external migration tool to manage versioned database migrations.
 
 ## Technologies
 
-- [SvelteKit](https://kit.svelte.dev/) / [Svelte 5](https://svelte.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [@inlang/paraglide-js](https://github.com/inlang/paraglide-js)
-- [PNPM](https://pnpm.io/) / [Turborepo](https://turbo.build/repo) / [Oxc](https://oxc.rs/) / [Vite](https://vitejs.dev/)
-- [shadcn-svelte](https://shadcn-svelte.com/) + [shadcn-svelte-extras](https://www.shadcn-svelte-extras.com/)
-- [Lucide Svelte](https://lucide.dev/)
+- [SvelteKit 3](https://svelte.dev/docs/kit) / [Svelte 5](https://svelte.dev/)
+- [TypeScript](https://www.typescriptlang.org/) (TS 6 + TS 7 `--tsgo-experimental-api`)
+- [Tailwind CSS v4](https://tailwindcss.com/) + [shadcn-svelte](https://shadcn-svelte.com/) + [shadcn-svelte-extras](https://www.shadcn-svelte-extras.com/) + [Lucide Svelte](https://lucide.dev/)
+- [oRPC v2](https://orpc.dev/) + [TanStack Query](https://tanstack.com/query) + [ArkType](https://arktype.io/)
+- [Drizzle ORM](https://orm.drizzle.team/) + PostgreSQL (`pg`)
+- [Better Auth](https://www.better-auth.com/)
+- [@inlang/paraglide-js](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)
+- [pnpm](https://pnpm.io/) / [Turborepo](https://turbo.build/repo) / [Oxc](https://oxc.rs/) / [Vite](https://vite.dev/) / [Vitest](https://vitest.dev/)
 
 ## Adding UI Components
 
 ```bash
 # shadcn-svelte (from project root)
-pnpm run shadcn <component name>
+pnpm run shadcn <component-name>
 
 # shadcn-svelte-extras (from project root)
-pnpm run shadcn-extra <component name>
+pnpm run shadcn-extras <component-name>
 ```
-
-Consult the documentation for component names.
 
 ## Environment Variables
 
@@ -86,20 +97,12 @@ Variables are declared in `apps/website/src/env.ts` using SvelteKit 3's
   unset enables batching. Production deployments supply runtime values through
   their hosting environment.
 
-SvelteKit configuration lives in each workspace's `vite.config.ts`. Internal
-imports use `#lib/*` with file extensions (for example, `#lib/orpc_client.ts`). See
-the [SvelteKit 3 migration guide](https://svelte.dev/docs/kit/migrating-to-sveltekit-3)
-for the complete list of breaking changes.
+## Deployment (Cloudflare Workers + Neon)
 
-External JSON clients calling `/rpc` should send `Content-Type: application/json`.
-SvelteKit 3 rejects cross-origin mutating requests that omit a content type.
+`apps/website` defaults to `@sveltejs/adapter-auto`. When deploying to Cloudflare Workers, swap to `@sveltejs/adapter-cloudflare` with `nodejs_compat` enabled and apply migrations to your target database with your external migration tool.
 
-## Resources
-
-- [shadcn-svelte](https://www.shadcn-svelte.com/) - Component library
-- [shadcn-svelte-extras](https://www.shadcn-svelte-extras.com/) - Additional components
-- [svelte-ai-elements](https://svelte-ai-elements.vercel.app/) - AI-powered Svelte elements
+External JSON clients calling `/rpc` should send `Content-Type: application/json`; SvelteKit 3 rejects cross-origin mutating requests that omit a content type.
 
 ## License
 
-MIT - see [LICENSE](LICENSE)
+MIT — see [LICENSE](LICENSE).
