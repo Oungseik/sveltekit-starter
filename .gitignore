@@ -2,9 +2,6 @@ node_modules
 .turbo
 .wrangler
 
-**/migrations
-
-
 # Local env files
 .env
 .env.local
@@ -16,7 +13,6 @@ node_modules
 .svelte-kit
 build
 dist
-drizzle
 
 # Testing
 coverage

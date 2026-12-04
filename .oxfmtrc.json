@@ -21,6 +21,7 @@
     "**/.wrangler",
     "**/.vscode",
     "flake.lock",
-    "apps/website/src/lib/paraglide"
+    "apps/website/src/lib/paraglide",
+    "packages/db/migrations"
   ]
 }
