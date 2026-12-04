@@ -1,4 +1,4 @@
-import { PUBLIC_ENVIRONMENT } from "$app/env/public";
+import { dev } from "$app/env";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { BatchLinkPlugin } from "@orpc/client/plugins";
@@ -11,7 +11,7 @@ const link = new RPCLink({
   url: "/rpc",
   plugins: [
     new BatchLinkPlugin({
-      groups: [{ condition: () => PUBLIC_ENVIRONMENT !== "development", context: {} }],
+      groups: [{ condition: () => !dev, context: {} }],
     }),
   ],
 });

@@ -84,22 +84,17 @@ pnpm run shadcn-extras <component-name>
 
 ## Environment Variables
 
-Copy the root `.env.example` to a root `.env`. The website loads this file via
-`env.dir` in `apps/website/vite.config.ts`; database tools use it too.
+Copy `.env.example` to `.env`. The website loads the root `.env` via `env.dir` in `apps/website/vite.config.ts`, and Drizzle commands load it through `dotenv-cli`.
 
-Variables are declared in `apps/website/src/env.ts` using SvelteKit 3's
-[`defineEnvVars`](https://svelte.dev/docs/kit/environment-variables):
+Variables are declared in `apps/website/src/env.ts` using SvelteKit 3's [`defineEnvVars`](https://svelte.dev/docs/kit/environment-variables):
 
-- `BETTER_AUTH_SECRET` and `DATABASE_URL` are required private build-time values,
-  imported from `$app/env/private`. Changing them requires rebuilding.
-- `PUBLIC_ENVIRONMENT` is an optional public runtime value, imported from
-  `$app/env/public`. Setting it to `development` disables oRPC batching; leaving it
-  unset enables batching. Production deployments supply runtime values through
-  their hosting environment.
+- `BETTER_AUTH_SECRET` and `DATABASE_URL` are required **runtime** private values imported from `$app/env/private`. Supply them through your hosting platform (e.g., Cloudflare Workers secrets) without rebuilding.
+
+The oRPC client sends requests individually during `pnpm dev` and batches them in production builds.
 
 ## Deployment (Cloudflare Workers + Neon)
 
-`apps/website` defaults to `@sveltejs/adapter-auto`. When deploying to Cloudflare Workers, swap to `@sveltejs/adapter-cloudflare` with `nodejs_compat` enabled and apply migrations to your target database with your external migration tool.
+`apps/website` defaults to `@sveltejs/adapter-auto`. When deploying to Cloudflare Workers, swap to `@sveltejs/adapter-cloudflare` with `nodejs_compat` enabled, provide `DATABASE_URL` (Neon / Hyperdrive) and `BETTER_AUTH_SECRET` as Worker secrets, and apply migrations to your target database with your external migration tool.
 
 External JSON clients calling `/rpc` should send `Content-Type: application/json`; SvelteKit 3 rejects cross-origin mutating requests that omit a content type.
 
