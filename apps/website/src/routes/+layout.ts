@@ -6,7 +6,7 @@ import type { LayoutLoad } from "./$types";
 
 const serializer = new RPCJsonSerializer();
 
-export const load: LayoutLoad = async () => {
+export const load: LayoutLoad = async ({ data }) => {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
@@ -14,13 +14,13 @@ export const load: LayoutLoad = async () => {
         enabled: browser,
       },
       dehydrate: {
-        serializeData(data) {
-          return serializer.serializeJson(data);
+        serializeData(value) {
+          return serializer.serializeJson(value);
         },
       },
       hydrate: {
-        deserializeData(data) {
-          return serializer.deserializeJson(data);
+        deserializeData(value) {
+          return serializer.deserializeJson(value);
         },
       },
     },
@@ -30,5 +30,8 @@ export const load: LayoutLoad = async () => {
     hydrate(queryClient, window.dehydrated);
   }
 
-  return { queryClient };
+  return {
+    ...data,
+    queryClient,
+  };
 };

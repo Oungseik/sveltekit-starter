@@ -1,10 +1,10 @@
 # SvelteKit Starter
 
-A SvelteKit 3 monorepo targeting Cloudflare Workers and PostgreSQL (Neon / Hyperdrive), with oRPC, TanStack Query SSR, Drizzle ORM, Paraglide i18n, and shared shadcn-svelte UI.
+A SvelteKit 3 monorepo targeting Cloudflare Workers and PostgreSQL (Neon / Hyperdrive), with oRPC, TanStack Query SSR, Drizzle ORM, Better Auth, Paraglide i18n, and shared shadcn-svelte UI.
 
 ## Overview
 
-- **Website Application** (`apps/website`): SvelteKit 3 app with oRPC, TanStack Query SSR hydration, Paraglide i18n, and Tailwind CSS v4
+- **Website Application** (`apps/website`): SvelteKit 3 app with oRPC, TanStack Query SSR hydration, Better Auth, Paraglide i18n, and Tailwind CSS v4
 - **Database Package** (`packages/db`): Drizzle ORM (`drizzle-orm/node-postgres`) client, schema, and relations
 - **Shared UI Components** (`packages/ui`): Reusable shadcn-svelte / shadcn-svelte-extras components and shared theme CSS (`@repo/ui/css`)
 - **Shared Configuration** (`packages/config`): Portable domain constants, enums, and shared types
