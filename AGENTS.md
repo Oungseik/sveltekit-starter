@@ -2,7 +2,7 @@
 
 - pnpm/Turborepo SvelteKit monorepo targeting Cloudflare Workers + PostgreSQL (Neon / Hyperdrive): [apps](apps/AGENTS.md) contain runnable applications; [packages](packages/AGENTS.md) contain shared UI, database, and config.
 - Follow [RULES.md](RULES.md) for filename, schema, query, oRPC, and SSR conventions.
-- Root owns workspace tooling/config, `flake.*`, `.env.example`, CI workflows, and top-level docs. Treat `node_modules/`, `.turbo/`, `.svelte-kit/`, `build/`, and `dist/` as generated.
+- Root owns workspace tooling/config, `flake.*`, `.env.example`, CI workflows, and top-level docs. Treat `node_modules/`, `.turbo/`, `.svelte-kit/`, `.wrangler/`, `build/`, and `dist/` as generated.
 - Reuse workspace packages before adding dependencies or utilities. Keep website-specific code in `apps/website`; import across workspaces through package names/public exports and add dependencies where used.
 - Use the root-pinned pnpm from the repository root; use package filters for narrower checks. Keep pnpm settings in `pnpm-workspace.yaml` (`engineStrict`, `allowBuilds`) and align workspace scripts with root Turbo tasks.
 - Keep secrets in local `.env` files, never source/docs; document variables in root `.env.example`. In SvelteKit, declare variables in `src/env.ts` and import from `$app/env/private` or `$app/env/public`; use `static: true` for required build-time values and a schema accepting `undefined` for optional ones.
