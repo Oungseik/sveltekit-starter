@@ -9,8 +9,33 @@ import { rateLimiter } from "#lib/server/rate-limit";
 
 globalThis.$client = client;
 
+function getClientIP(event: Parameters<Handle>[0]["event"]): string | null {
+  const cfIP = event.request.headers.get("CF-Connecting-IP")?.trim();
+  if (cfIP) return cfIP;
+
+  const forwardedFor = event.request.headers.get("X-Forwarded-For");
+  if (forwardedFor) {
+    const firstIP = forwardedFor.split(",")[0]?.trim();
+    if (firstIP) return firstIP;
+  }
+
+  try {
+    return event.getClientAddress();
+  } catch {
+    return null;
+  }
+}
+
+function isRateLimitedPath(pathname: string): boolean {
+  return pathname.startsWith("/rpc") || pathname.startsWith("/api/auth");
+}
+
 const rateLimitHandle: Handle = async ({ event, resolve }) => {
-  const clientIP = event.request.headers.get("X-Forwarded-For");
+  if (building || !isRateLimitedPath(event.url.pathname)) {
+    return resolve(event);
+  }
+
+  const clientIP = getClientIP(event);
   if (clientIP === null) {
     return resolve(event);
   }
