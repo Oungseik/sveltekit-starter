@@ -26,7 +26,7 @@ export const load: LayoutLoad = async ({ data }) => {
     },
   });
 
-  if (browser) {
+  if (browser && window.dehydrated) {
     hydrate(queryClient, window.dehydrated);
   }
 

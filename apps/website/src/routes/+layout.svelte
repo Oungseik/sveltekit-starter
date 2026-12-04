@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { browser } from "$app/env";
   import { QueryClientProvider, dehydrate } from "@tanstack/svelte-query";
   import { ModeWatcher } from "mode-watcher";
+  import { Toaster } from "svelte-sonner";
 
-  import { browser } from "$app/env";
   import { createDehydratedScript } from "#lib/utils";
 
   import "#app-styles";
@@ -19,5 +20,6 @@
 
 <QueryClientProvider client={data.queryClient}>
   <ModeWatcher />
+  <Toaster richColors />
   {@render children()}
 </QueryClientProvider>

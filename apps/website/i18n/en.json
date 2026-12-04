@@ -1,6 +1,17 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "settings": "Settings",
+  "starter_title": "SvelteKit Starter",
+  "starter_subtitle": "SvelteKit 3, oRPC, TanStack Query, Drizzle ORM, Better Auth, and Paraglide i18n — wired and ready.",
+  "api_status_label": "oRPC Health",
+  "api_status_loading": "Checking API status…",
+  "api_status_error": "Unable to reach the RPC endpoint.",
+  "session_label": "Session",
+  "session_guest": "Not signed in (guest)",
+  "session_signed_in": "Signed in as {email}",
+  "toggle_theme": "Toggle theme",
+  "test_toast": "Test toast",
+  "toast_message": "Sonner notifications are wired up.",
   "error_heading": "Something went wrong",
   "error_back_home": "Back to home"
 }

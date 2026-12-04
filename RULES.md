@@ -42,7 +42,7 @@ Tooling: [AGENTS.md](AGENTS.md). Paths are repository-relative. Pin all `@orpc/*
 
 - Import `orpc` from `#lib/orpc_client`. Components use TanStack `createQuery`/`createInfiniteQuery`/`createMutation` with matching oRPC options; no direct RPC calls.
 - Root `+layout.ts`: QueryClient per load, 60-second stale time, browser-only automatic queries. Never share SSR QueryClients across requests; local `enabled` conditions retain browser guard.
-- Universal loads: `await parent()`, then await `queryClient.fetchQuery(orpc.*.queryOptions(...))`. Components match procedure/input/query keys; no duplicate application records from loads. Infinite/load-more lists are browser-only.
+- Universal loads: `await parent()`, then await `queryClient.query(orpc.*.queryOptions(...))`. Components match procedure/input/query keys; no duplicate application records from loads. Infinite/load-more lists are browser-only.
 - SSR: direct server router client; browser: HTTP POST `/rpc`. Hooks install stateless `globalThis.$client`; resolve session/context per call.
 - Preserve `RPCJsonSerializer.serializeJson/deserializeJson` for dehydration/hydration. Render escaped state via `createDehydratedScript` in root layout; no raw JSON in `{@html}`.
 - Queries/mutations return domain data or reject; never cache safe-result envelopes. Handle declared errors with typed guards/callbacks, no casts. Route loads: map expected failures to SvelteKit `error`/`redirect`; rethrow unexpected errors.
