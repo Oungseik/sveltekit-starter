@@ -1,4 +1,6 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "settings": "Settings"
+  "settings": "Settings",
+  "error_heading": "Something went wrong",
+  "error_back_home": "Back to home"
 }
