@@ -7,7 +7,6 @@
     "packages/*"
   ],
   "scripts": {
-    "setup": "node scripts/setup.mjs",
     "dev": "turbo run dev",
     "preview": "turbo run preview",
     "build": "turbo run build",

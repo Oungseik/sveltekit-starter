@@ -18,8 +18,8 @@ A SvelteKit 3 monorepo wired for Cloudflare Workers and PostgreSQL (Neon / Hyper
 # 1. Install dependencies
 pnpm install
 
-# 2. Create root .env from .env.example with a generated BETTER_AUTH_SECRET
-pnpm run setup
+# 2. Copy the environment template and set BETTER_AUTH_SECRET in .env
+cp .env.example .env
 
 # 3. Set DATABASE_URL in the root .env to your development database, then sync the schema
 npm run db:push
@@ -56,8 +56,6 @@ Use an external migration tool to manage versioned database migrations.
 │   ├── config/           # Shared domain constants and enums (@repo/config)
 │   ├── db/               # Drizzle ORM client, schema, and relations (@repo/db)
 │   └── ui/               # Shared Svelte UI components and theme CSS (@repo/ui)
-├── scripts/
-│   └── setup.mjs         # Bootstraps .env with a generated BETTER_AUTH_SECRET
 ├── .github/workflows/
 │   └── ci.yml            # CI verification pipeline
 ├── package.json
@@ -88,7 +86,7 @@ pnpm run shadcn-extras <component-name>
 
 ## Environment Variables
 
-Run `pnpm run setup` to create a root `.env` with a generated `BETTER_AUTH_SECRET`. If `.env` already exists, the command keeps its contents. The website loads the root `.env` via `env.dir` in `apps/website/vite.config.ts`, and Drizzle commands load it through `dotenv-cli`.
+Copy `.env.example` to `.env`. Generate a value for `BETTER_AUTH_SECRET` with `openssl rand -base64 32`. The website loads the root `.env` via `env.dir` in `apps/website/vite.config.ts`, and Drizzle commands load it through `dotenv-cli`.
 
 Variables are declared in `apps/website/src/env.ts` using SvelteKit 3's [`defineEnvVars`](https://svelte.dev/docs/kit/environment-variables):
 
