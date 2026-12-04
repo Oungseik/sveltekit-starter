@@ -30,6 +30,18 @@ export default defineConfig({
     projects: [
       {
         extends: "./vite.config.ts",
+        resolve: {
+          conditions: ["browser"],
+        },
+        test: {
+          name: "client",
+          environment: "jsdom",
+          include: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+          setupFiles: ["./vitest-setup-client.ts"],
+        },
+      },
+      {
+        extends: "./vite.config.ts",
         test: {
           name: "server",
           environment: "node",
