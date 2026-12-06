@@ -13,4 +13,4 @@ pnpm --filter website test
 pnpm --filter website build
 ```
 
-See the root [README.md](../../README.md) and [AGENTS.md](AGENTS.md) for environment variables, oRPC, Better Auth, and i18n conventions.
+See the root [README.md](../../README.md) and [AGENTS.md](../../AGENTS.md) for environment variables, oRPC, Better Auth, and i18n conventions.
