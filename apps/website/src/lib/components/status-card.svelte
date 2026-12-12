@@ -8,10 +8,10 @@
   let { label, value, detail }: Props = $props();
 </script>
 
-<section class="rounded-lg border border-border bg-card p-5 text-card-foreground shadow-xs">
-  <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{label}</p>
+<section class="border-border bg-card text-card-foreground rounded-lg border p-5 shadow-xs">
+  <p class="text-muted-foreground text-xs font-medium tracking-wide uppercase">{label}</p>
   <p class="mt-2 text-base font-medium">{value}</p>
   {#if detail}
-    <p class="mt-1 text-sm text-muted-foreground">{detail}</p>
+    <p class="text-muted-foreground mt-1 text-sm">{detail}</p>
   {/if}
 </section>

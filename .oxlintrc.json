@@ -2,6 +2,9 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
   "jsPlugins": ["@shadcn/lint"],
+  "options": {
+    "typeAware": true
+  },
   "settings": {
     "shadcn": {
       "componentImports": ["^@repo/ui/"]
@@ -13,10 +16,11 @@
   },
   "rules": {
     "eslint/no-param-reassign": "error",
+    "typescript/no-deprecated": "warn",
     "unicorn/prefer-number-properties": "error",
     "import/no-unassigned-import": "off"
   },
-  "ignorePatterns": ["**/.svelte-kit", "**/build", "apps/website/src/lib/paraglide"],
+  "ignorePatterns": ["**/.agents", "**/.svelte-kit", "**/build", "apps/website/src/lib/paraglide"],
   "overrides": [
     {
       "files": ["**/*.svelte"],

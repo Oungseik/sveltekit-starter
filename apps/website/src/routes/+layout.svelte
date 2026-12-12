@@ -5,8 +5,8 @@
   import { Toaster } from "svelte-sonner";
 
   import { createDehydratedScript } from "#lib/utils";
-
   import "#app-styles";
+
   import type { LayoutProps } from "./$types";
 
   let { children, data }: LayoutProps = $props();

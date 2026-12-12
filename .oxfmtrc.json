@@ -2,6 +2,7 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "sortImports": true,
   "sortTailwindcss": true,
+  "svelte": true,
   "useTabs": false,
   "tabWidth": 2,
   "printWidth": 100,
@@ -14,6 +15,7 @@
   "bracketSameLine": false,
   "bracketSpacing": true,
   "ignorePatterns": [
+    "**/.agents",
     "**/.svelte-kit",
     "**/dist",
     "**/build",
