@@ -2,6 +2,10 @@ node_modules
 .turbo
 .wrangler
 
+# Local developer tools
+.airmux.yml
+.codex
+
 # Local env files
 .env
 .env.local
