@@ -1,0 +1,54 @@
+name: Verify workspace
+
+on:
+  workflow_call:
+    inputs:
+      remote-cache:
+        type: boolean
+        default: false
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        id: node
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache Turbo task results
+        if: ${{ !inputs.remote-cache }}
+        uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-
+
+      - name: Connect to Vercel Remote Cache
+        if: inputs.remote-cache
+        uses: vercel/setup-turborepo-remote-cache-action@135046f5efcadb17337d9b29b8d5b4035ae64b10 # v1.0.0
+        with:
+          team: ${{ vars.TURBO_TEAM }}
+
+      - name: Verify workspace
+        run: pnpm verify
+
+      - name: Build workspace
+        env:
+          WORKERS_CI: ${{ vars.WORKERS_CI == '1' && '1' || '' }}
+        run: pnpm build
+
+      - name: Validate prebuilt Worker without uploading
+        if: vars.WORKERS_CI == '1'
+        run: pnpm --filter website exec cf deploy --prebuilt --dry-run

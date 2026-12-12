@@ -2,37 +2,54 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [dev, main]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
-    name: Verify
+    if: github.event_name == 'pull_request' || vars.TURBO_TEAM == ''
+    uses: ./.github/workflows/verify.yml
+
+  verify-remote:
+    if: github.event_name == 'push' && vars.TURBO_TEAM != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/verify.yml
+    with:
+      remote-cache: true
+
+  promote:
+    name: Promote verified commit to prod
+    needs: [verify, verify-remote]
+    # Exactly one verification job runs. A skipped sibling must not block a successful run.
+    if: >-
+      !cancelled() && !failure() &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      vars.PROMOTE_TO_PROD == 'true' &&
+      (needs.verify.result == 'success' || needs.verify-remote.result == 'success')
+    environment: production
+    concurrency: production
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        id: node
         with:
-          node-version: 24
-          cache: pnpm
+          fetch-depth: 0
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Cache Turbo task results
-        uses: actions/cache@v6
-        with:
-          path: .turbo/cache
-          key: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-${{ github.sha }}
-          restore-keys: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-
-
-      - name: Verify workspace
-        run: pnpm verify
+      - name: Fast-forward prod only for the current main commit
+        run: |
+          git fetch --no-tags origin refs/heads/main
+          if [ "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" ]; then
+            git push origin "${GITHUB_SHA}:refs/heads/prod"
+          else
+            echo "A newer commit is already on main. Skipping promotion."
+          fi
