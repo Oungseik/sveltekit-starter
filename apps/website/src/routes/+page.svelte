@@ -1,9 +1,9 @@
 <script lang="ts">
+  import { StatusCard } from "@repo/ui/status-card";
   import { createQuery } from "@tanstack/svelte-query";
   import { toggleMode } from "mode-watcher";
   import { toast } from "svelte-sonner";
 
-  import StatusCard from "#lib/components/status-card";
   import { orpc } from "#lib/orpc_client";
   import { m } from "#lib/paraglide/messages";
 
