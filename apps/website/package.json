@@ -7,6 +7,7 @@
   "imports": {
     "#app-styles": "./src/app.css",
     "#lib": "./src/lib/index.ts",
+    "#lib/paraglide/*": "./src/lib/paraglide/*.js",
     "#lib/*": {
       "types": [
         "./src/lib/*",

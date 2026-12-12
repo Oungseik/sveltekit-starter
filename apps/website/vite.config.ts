@@ -18,7 +18,12 @@ export default defineConfig({
       env: { dir: "../../" },
     }),
     devtoolsJson(),
-    paraglideVitePlugin({ project: "./project.inlang", outdir: "./src/lib/paraglide" }),
+    paraglideVitePlugin({
+      project: "./project.inlang",
+      outdir: "./src/lib/paraglide",
+      emitTsDeclarations: true,
+      outputStructure: "message-modules",
+    }),
   ],
   server: {
     fs: {
