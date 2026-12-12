@@ -2,10 +2,9 @@ import { dev } from "$app/env";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { BatchLinkPlugin } from "@orpc/client/plugins";
-import type { RouterClient } from "@orpc/server";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 
-import type { Router } from "#lib/server/orpc/router";
+import type { AppRouterClient } from "#lib/server/orpc/router";
 
 const link = new RPCLink({
   url: "/rpc",
@@ -16,5 +15,5 @@ const link = new RPCLink({
   ],
 });
 
-const client: RouterClient<Router> = globalThis.$client ?? createORPCClient(link);
+const client = globalThis.$client ?? createORPCClient<AppRouterClient>(link);
 export const orpc = createTanstackQueryUtils(client);

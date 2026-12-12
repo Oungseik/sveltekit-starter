@@ -18,3 +18,5 @@ export const client = createRouterClient(router, {
 });
 
 export type Router = typeof router;
+// Keep an empty router strict when a new app removes the example procedure.
+export type AppRouterClient = keyof Router extends never ? Record<string, never> : typeof client;
