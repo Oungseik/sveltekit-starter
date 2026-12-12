@@ -36,7 +36,7 @@ export default defineConfig({
         test: {
           name: "client",
           environment: "jsdom",
-          include: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+          include: ["src/**/*.svelte.{test,spec}.ts"],
           setupFiles: ["./vitest-setup-client.ts"],
         },
       },
@@ -45,8 +45,8 @@ export default defineConfig({
         test: {
           name: "server",
           environment: "node",
-          include: ["src/**/*.{test,spec}.{js,ts}"],
-          exclude: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+          include: ["src/**/*.{test,spec}.ts"],
+          exclude: ["src/**/*.svelte.{test,spec}.ts"],
         },
       },
     ],

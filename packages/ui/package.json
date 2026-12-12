@@ -22,9 +22,9 @@
     "./styles/*": "./src/lib/styles/*.css"
   },
   "scripts": {
-    "prepare": "svelte-kit sync || echo ''",
+    "prepare": "svelte-kit sync",
     "shadcn": "pnpm dlx shadcn-svelte@latest add",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --tsgo-experimental-api",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --tsgo",
     "lint": "oxlint ."
   },
   "dependencies": {
@@ -41,13 +41,14 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-auto": "9.0.0",
-    "@sveltejs/kit": "3.4.1",
+    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/ts-content-mapper": "0.2.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@7.1.1-rc",
     "jsrepo": "^3.8.5",
     "svelte": "^5.59.2",
-    "svelte-check": "^4.7.8",
+    "svelte-check": "^4.8.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.0"

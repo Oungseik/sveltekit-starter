@@ -28,7 +28,10 @@
     "@shadcn/lint": "^0.2.5",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
-    "turbo": "^2.11.13"
+    "svelte": "^5.59.2",
+    "svelte-language-server": "0.19.0",
+    "turbo": "^2.11.13",
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.23.0"
 }
