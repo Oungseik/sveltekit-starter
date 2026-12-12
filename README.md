@@ -1,105 +1,42 @@
 # SvelteKit Starter
 
-A SvelteKit 3 monorepo wired for Cloudflare Workers and PostgreSQL (Neon / Hyperdrive), with oRPC, TanStack Query SSR, Drizzle ORM, Better Auth, Paraglide i18n, and shared shadcn-svelte UI.
+SvelteKit 3 and Svelte 5 with PostgreSQL, Drizzle and Better Auth. The app lives in [apps/website](apps/website). Shared UI, database code and types live in [packages](packages).
 
-## Overview
+## Quick start
 
-- **Website Application** (`apps/website`): SvelteKit 3 app with oRPC, TanStack Query SSR hydration, Better Auth, Paraglide i18n, and Tailwind CSS v4
-- **Database Package** (`packages/db`): Drizzle ORM (`drizzle-orm/node-postgres`) client, schema, and relations
-- **Shared UI Components** (`packages/ui`): Reusable shadcn-svelte / shadcn-svelte-extras components and shared theme CSS (`@repo/ui/css`)
-- **Shared Configuration** (`packages/config`): Portable domain constants, enums, and shared types
-- **Tooling**: Turborepo, pnpm, Oxlint + `@shadcn/lint`, Oxfmt, Vitest, GitHub Actions CI
+Use Node.js 24.22+ (24.x) and pnpm 12.23.0 from the repository root.
 
-## Getting Started
+1. Run `pnpm install --frozen-lockfile`.
+2. Copy [.env.example](.env.example) to `.env` if needed. Set `DATABASE_URL` to your **development** PostgreSQL database and generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
+3. Run `pnpm db:push` to sync the schema, then `pnpm dev` to start the app.
 
-**Prerequisites**: Node.js v24.15+ (24 LTS), pnpm v12.23.0 (pinned in `package.json`), and a PostgreSQL database (e.g., [Neon](https://neon.tech/) or local Postgres).
+## Development
 
-```bash
-# 1. Install dependencies
-pnpm install
+- `pnpm verify` checks formatting, lint, types and any available tests.
+- `pnpm lint:fix` and `pnpm format:fix` apply automatic fixes.
+- `pnpm build` builds all workspaces. `pnpm preview` serves the built app.
 
-# 2. Copy the environment template and set BETTER_AUTH_SECRET in .env
-cp .env.example .env
+<details>
+<summary>Language servers for Svelte and TypeScript</summary>
 
-# 3. Set DATABASE_URL in the root .env to your development database, then sync the schema
-npm run db:push
-
-# 4. Start the dev server
-pnpm dev
+```sh
+pnpm exec svelteserver --stdio
+node apps/website/node_modules/@typescript/native/bin/tsc --lsp --stdio
 ```
 
-Use an external migration tool to manage versioned database migrations.
+For trusted projects, set `initializationOptions.runExternalCode` to `true` when starting the native TypeScript server so it can load the Svelte content mapper.
 
-### Common Commands
+</details>
 
-| Command           | Purpose                                                       |
-| ----------------- | ------------------------------------------------------------- |
-| `pnpm dev`        | Start development servers                                     |
-| `pnpm build`      | Build all workspaces                                          |
-| `pnpm preview`    | Preview the built website                                     |
-| `pnpm verify`     | Check formatting, lint, types, and tests across the workspace |
-| `pnpm check`      | Check TypeScript and Svelte templates in all workspaces       |
-| `pnpm lint`       | Report lint issues with Oxlint                                |
-| `pnpm format`     | Check source formatting with Oxfmt                            |
-| `pnpm lint:fix`   | Apply automatic lint fixes                                    |
-| `pnpm format:fix` | Apply source formatting                                       |
-| `pnpm test`       | Run Vitest server and client suites                           |
-| `npm run db:push` | Sync the development database with the Drizzle schema         |
-| `pnpm db:studio`  | Launch Drizzle Studio                                         |
+## CI and Cloudflare Workers
 
-## Project Structure
+[GitHub Actions](.github/workflows/ci.yml) runs `pnpm verify` and `pnpm build` on pull requests and pushes to `dev` and `main`. Set the repository variable `WORKERS_CI=1` to run the Worker build and dry run in CI. The default build uses `adapter-auto`.
 
-```text
-├── apps/
-│   └── website/          # SvelteKit 3 application
-├── packages/
-│   ├── config/           # Shared domain constants and enums (@repo/config)
-│   ├── db/               # Drizzle ORM client, schema, and relations (@repo/db)
-│   └── ui/               # Shared Svelte UI components and theme CSS (@repo/ui)
-├── .github/workflows/
-│   └── ci.yml            # CI verification pipeline
-├── package.json
-├── pnpm-workspace.yaml
-└── turbo.json
+```sh
+WORKERS_CI=1 pnpm build
+pnpm --filter website exec cf deploy --prebuilt --dry-run
 ```
 
-## Technologies
+The dry run checks the bundle without deploying. Before production, [name the Worker](apps/website/cloudflare.config.ts), set both runtime secrets and scope PostgreSQL connections to each request. The current pool is shared.
 
-- [SvelteKit 3](https://svelte.dev/docs/kit) / [Svelte 5](https://svelte.dev/)
-- [TypeScript](https://www.typescriptlang.org/) (TS 6 + TS 7 `--tsgo-experimental-api`)
-- [Tailwind CSS v4](https://tailwindcss.com/) + [shadcn-svelte](https://shadcn-svelte.com/) + [shadcn-svelte-extras](https://www.shadcn-svelte-extras.com/) + [Lucide Svelte](https://lucide.dev/)
-- [oRPC v2](https://orpc.dev/) + [TanStack Query](https://tanstack.com/query) + [ArkType](https://arktype.io/)
-- [Drizzle ORM](https://orm.drizzle.team/) + PostgreSQL (`pg`)
-- [Better Auth](https://www.better-auth.com/)
-- [@inlang/paraglide-js](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)
-- [pnpm](https://pnpm.io/) / [Turborepo](https://turbo.build/repo) / [Oxc](https://oxc.rs/) / [Vite](https://vite.dev/) / [Vitest](https://vitest.dev/)
-
-## Adding UI Components
-
-```bash
-# shadcn-svelte (from project root)
-pnpm run shadcn <component-name>
-
-# shadcn-svelte-extras (from project root)
-pnpm run shadcn-extras <component-name>
-```
-
-## Environment Variables
-
-Copy `.env.example` to `.env`. Generate a value for `BETTER_AUTH_SECRET` with `openssl rand -base64 32`. The website loads the root `.env` via `env.dir` in `apps/website/vite.config.ts`, and Drizzle commands load it through `dotenv-cli`.
-
-Variables are declared in `apps/website/src/env.ts` using SvelteKit 3's [`defineEnvVars`](https://svelte.dev/docs/kit/environment-variables):
-
-- `BETTER_AUTH_SECRET` and `DATABASE_URL` are required **runtime** private values imported from `$app/env/private`. Supply them through your hosting platform (e.g., Cloudflare Workers secrets) without rebuilding.
-
-The oRPC client sends requests individually during `pnpm dev` and batches them in production builds.
-
-## Deployment (Cloudflare Workers + Neon)
-
-`apps/website` defaults to `@sveltejs/adapter-auto`. When deploying to Cloudflare Workers, swap to `@sveltejs/adapter-cloudflare` with `nodejs_compat` enabled, provide `DATABASE_URL` (Neon / Hyperdrive) and `BETTER_AUTH_SECRET` as Worker secrets, and apply migrations to your target database with your external migration tool.
-
-External JSON clients calling `/rpc` should send `Content-Type: application/json`; SvelteKit 3 rejects cross-origin mutating requests that omit a content type.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+[Tech stack](TECH_STACK.md) · [Conventions](AGENTS.md) · [MIT license](LICENSE)
