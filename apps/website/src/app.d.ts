@@ -18,6 +18,6 @@ declare global {
 
   var $client: AppRouterClient | undefined;
   interface Window {
-    dehydrated: DehydratedState;
+    dehydrated?: DehydratedState;
   }
 }

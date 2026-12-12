@@ -2,11 +2,11 @@ import { browser } from "$app/env";
 import { RPCJsonSerializer } from "@orpc/client";
 import { QueryClient, hydrate } from "@tanstack/svelte-query";
 
-import type { LayoutLoad } from "./$types";
+import type { LayoutLoadEvent } from "./$types";
 
 const serializer = new RPCJsonSerializer();
 
-export const load: LayoutLoad = async ({ data }) => {
+export function load({ data }: Pick<LayoutLoadEvent, "data">) {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
@@ -28,10 +28,11 @@ export const load: LayoutLoad = async ({ data }) => {
 
   if (browser && window.dehydrated) {
     hydrate(queryClient, window.dehydrated);
+    delete window.dehydrated;
   }
 
   return {
     ...data,
     queryClient,
   };
-};
+}

@@ -19,11 +19,13 @@
   {/if}
 </svelte:head>
 
-<QueryClientProvider client={data.queryClient}>
-  <ModeWatcher />
-  <Toaster richColors />
-  {@render children()}
-</QueryClientProvider>
+<ModeWatcher />
+<Toaster richColors />
+{#key data.queryClient}
+  <QueryClientProvider client={data.queryClient}>
+    {@render children()}
+  </QueryClientProvider>
+{/key}
 
 {#if grab}
   {#await grab then { SvelteGrab }}

@@ -1,16 +1,9 @@
 import type { DehydratedState } from "@tanstack/svelte-query";
 
-const replacements = {
-  "<": "\\u003C",
-  "\u2028": "\\u2028",
-  "\u2029": "\\u2029",
-};
-const pattern = new RegExp(`[${Object.keys(replacements).join("")}]`, "g");
-
 export function createDehydratedScript(dehydratedState: DehydratedState) {
-  const escaped = JSON.stringify(dehydratedState).replace(
-    pattern,
-    (match) => replacements[match as keyof typeof replacements],
-  );
+  const escaped = JSON.stringify(dehydratedState)
+    .replaceAll("<", "\\u003C")
+    .replaceAll("\u2028", "\\u2028")
+    .replaceAll("\u2029", "\\u2029");
   return `<script>window.dehydrated = ${escaped}</script>`;
 }
