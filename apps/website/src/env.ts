@@ -3,8 +3,9 @@ import { defineEnvVars } from "@sveltejs/kit/env";
 
 function requiredAtRuntime(name: string) {
   return (value: string | undefined): string => {
-    if (value && value.length > 0) {
-      return value;
+    const trimmed = value?.trim();
+    if (trimmed) {
+      return trimmed;
     }
     if (building) {
       return "";
@@ -16,10 +17,12 @@ function requiredAtRuntime(name: string) {
 export const variables = defineEnvVars({
   BETTER_AUTH_SECRET: {
     description: "Secret used by Better Auth to sign cookies and tokens.",
+    static: false,
     schema: requiredAtRuntime("BETTER_AUTH_SECRET"),
   },
   DATABASE_URL: {
     description: "PostgreSQL connection string.",
+    static: false,
     schema: requiredAtRuntime("DATABASE_URL"),
   },
 });
