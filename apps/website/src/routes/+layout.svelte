@@ -10,6 +10,7 @@
   import type { LayoutProps } from "./$types";
 
   let { children, data }: LayoutProps = $props();
+  const grab = import.meta.env.DEV && browser ? import("svelte-grab") : undefined;
 </script>
 
 <svelte:head>
@@ -23,3 +24,9 @@
   <Toaster richColors />
   {@render children()}
 </QueryClientProvider>
+
+{#if grab}
+  {#await grab then { SvelteGrab }}
+    <SvelteGrab />
+  {/await}
+{/if}

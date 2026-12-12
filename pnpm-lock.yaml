@@ -300,6 +300,9 @@ importers:
       svelte-check:
         specifier: ^4.8.0
         version: 4.8.0(picomatch@4.0.7)(svelte@5.59.2(@typescript-eslint/types@8.70.0))(typescript@6.0.3)
+      svelte-grab:
+        specifier: ^1.4.2
+        version: 1.4.2(svelte@5.59.2(@typescript-eslint/types@8.70.0))
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -3763,6 +3766,28 @@ packages:
       svelte: ^4.0.0 || ^5.0.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.1.0
 
+  svelte-grab@1.4.2:
+    resolution: {integrity: sha512-gnO89JrKHO4XLnPJHGSNHEnn0ewRtb6eB9RBWVZESBNQ/QMhHGg/OMvi6PRaHf/NZA1N1glo6VxRuBogVqUmWA==}
+    hasBin: true
+    peerDependencies:
+      '@anthropic-ai/claude-agent-sdk': '>=0.1.0'
+      '@modelcontextprotocol/sdk': ^1.26.0
+      '@openai/codex-sdk': '>=0.1.0'
+      html-to-image: ^1.11.0
+      svelte: ^5.0.0
+      ws: ^8.0.0
+    peerDependenciesMeta:
+      '@anthropic-ai/claude-agent-sdk':
+        optional: true
+      '@modelcontextprotocol/sdk':
+        optional: true
+      '@openai/codex-sdk':
+        optional: true
+      html-to-image:
+        optional: true
+      ws:
+        optional: true
+
   svelte-language-server@0.19.0:
     resolution: {integrity: sha512-Jdb9hXrAYEAwG6Kgy7cCm9ARu/IdTfPXCOg6kT9nGEvKqsBpNWZTpS7x2t3KNF8rZIsUnpcL+xdFgxr8cLXMPQ==}
     engines: {node: '>= 18.0.0'}
@@ -6835,6 +6860,10 @@ snapshots:
       typescript: 6.0.3
     transitivePeerDependencies:
       - picomatch
+
+  svelte-grab@1.4.2(svelte@5.59.2(@typescript-eslint/types@8.70.0)):
+    dependencies:
+      svelte: 5.59.2(@typescript-eslint/types@8.70.0)
 
   svelte-language-server@0.19.0(picomatch@4.0.7)(svelte@5.59.2(@typescript-eslint/types@8.70.0))(typescript@6.0.3):
     dependencies:
