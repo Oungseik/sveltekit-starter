@@ -5,6 +5,7 @@ engineStrict: true
 allowBuilds:
   "@tailwindcss/oxide": true
   esbuild: true
+  workerd: true
 minimumReleaseAgeExclude:
   - "@better-auth/core@1.7.29"
   - "@better-auth/drizzle-adapter@1.7.29"

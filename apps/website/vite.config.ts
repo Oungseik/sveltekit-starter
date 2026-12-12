@@ -1,10 +1,13 @@
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
-import adapter from "@sveltejs/adapter-auto";
+import auto from "@sveltejs/adapter-auto";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
 import devtoolsJson from "vite-plugin-devtools-json";
 import { defineConfig } from "vitest/config";
+
+const adapter =
+  process.env.WORKERS_CI === "1" ? (await import("@sveltejs/adapter-cloudflare")).default : auto;
 
 export default defineConfig({
   envDir: "../../",
@@ -27,6 +30,7 @@ export default defineConfig({
     }),
   ],
   server: {
+    watch: { ignored: ["**/.wrangler/**", "**/.cloudflare/**"] },
     fs: {
       allow: ["../../"], // point this to the root of the monorepo
     },

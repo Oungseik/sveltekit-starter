@@ -5,8 +5,9 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": ["WORKERS_CI"],
       "inputs": ["$TURBO_DEFAULT$"],
-      "outputs": ["dist/**", ".svelte-kit/**", "build/**"]
+      "outputs": ["dist/**", ".svelte-kit/**", ".cloudflare/output/**", "build/**"]
     },
     "check": {
       "dependsOn": ["^check"]

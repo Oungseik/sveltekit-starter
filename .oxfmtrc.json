@@ -16,6 +16,7 @@
   "bracketSpacing": true,
   "ignorePatterns": [
     "**/.agents",
+    "**/.cloudflare",
     "**/.svelte-kit",
     "**/dist",
     "**/build",

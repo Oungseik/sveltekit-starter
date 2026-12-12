@@ -20,7 +20,13 @@
     "unicorn/prefer-number-properties": "error",
     "import/no-unassigned-import": "off"
   },
-  "ignorePatterns": ["**/.agents", "**/.svelte-kit", "**/build", "apps/website/src/lib/paraglide"],
+  "ignorePatterns": [
+    "**/.agents",
+    "**/.cloudflare",
+    "**/.svelte-kit",
+    "**/build",
+    "apps/website/src/lib/paraglide"
+  ],
   "overrides": [
     {
       "files": ["**/*.svelte"],

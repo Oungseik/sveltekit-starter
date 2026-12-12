@@ -1,6 +1,7 @@
 node_modules
 .turbo
 .wrangler
+.cloudflare
 
 # Local developer tools
 .airmux.yml
